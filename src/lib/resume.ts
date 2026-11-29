@@ -272,25 +272,92 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export const RESUME_PROJECT_IDS: readonly string[] = [];
-
 export function selectResumeProjects(
-  allProjects: readonly ProjectItem[],
-  selectedIds: readonly string[]
+  allProjects: readonly ProjectItem[]
 ): ProjectItem[] {
-  if (RESUME_PROJECT_IDS.length === 0) {
-    return [...allProjects];
-  }
-
-  const allowed = new Set(selectedIds);
-  const byId = new Map(allProjects.map((project) => [project.id, project]));
-
-  const ordered: ProjectItem[] = [];
-  for (const id of allowed) {
-    const match = byId.get(id);
-    if (match) {
-      ordered.push(match);
-    }
-  }
-  return ordered;
+  return allProjects.filter((project) => project.resumeIncluded ?? true);
 }
+
+export type CertificationVendor = "microsoft" | "google" | "github";
+
+export type CertificationStatus = "completed" | "in-progress";
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  code?: string;
+  issuer: string;
+  vendor: CertificationVendor;
+  /** Defaults to "completed" when omitted */
+  status?: CertificationStatus;
+  issuedDate?: string;
+  /** Optional target date when status is "in-progress" */
+  expectedDate?: string;
+  expiresDate?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  badgeImageUrl?: string;
+}
+
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "github-copilot",
+    title: "GitHub Copilot",
+    code: "GH-300",
+    issuer: "Microsoft",
+    vendor: "github",
+    status: "completed",
+    issuedDate: "Nov 2026",
+    expiresDate: "Nov 2028",
+    credentialId: "F0E8B42925686915",
+    credentialUrl: "https://learn.microsoft.com/en-us/users/tonypunnacherry-4728/credentials/f0e8b42925686915",
+    badgeImageUrl: "https://learn.microsoft.com/en-us/media/learn/certification/badges/github-copilot.svg",
+  },
+  {
+    id: "ms-azure-dev",
+    title: "Microsoft Certified: Azure Developer Associate",
+    code: "AZ-204",
+    issuer: "Microsoft",
+    vendor: "microsoft",
+    status: "completed",
+    issuedDate: "Jul 2026",
+    expiresDate: "Jul 2027",
+    credentialId: "D81AC435DA072FEE",
+    badgeImageUrl: "https://images.credly.com/images/63316b60-f62d-4e51-aacc-c23cb850089c/twitter_thumb_201604_azure-developer-associate-600x600.png",
+    credentialUrl: "https://learn.microsoft.com/en-us/users/tonypunnacherry-4728/credentials/d81ac435da072fee",
+  },
+  {
+    id: "gcp-genai-leader",
+    title: "Generative AI Leader",
+    issuer: "Google",
+    vendor: "google",
+    status: "completed",
+    issuedDate: "Mar 2026",
+    credentialId: "b8e559f81af74dfc87ba607c21337fab",
+    credentialUrl: "https://www.credly.com/badges/5f364618-0651-43a3-9f34-2a6557b94bce/public_url",
+    badgeImageUrl: "https://images.credly.com/images/ec23e41a-0f32-4a98-9c00-28925621b281/blob",
+  },
+  {
+    id: "ms-azure-fundamentals",
+    title: "Microsoft Certified: Azure Fundamentals",
+    code: "AZ-900",
+    issuer: "Microsoft",
+    vendor: "microsoft",
+    status: "completed",
+    issuedDate: "Dec 2025",
+    credentialId: "BB1ABEA02C11AB52",
+    credentialUrl: "https://learn.microsoft.com/en-us/users/tonypunnacherry-4728/credentials/bb1abea02c11ab52",
+    badgeImageUrl: "https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/twitter_thumb_201604_image.png"
+  },
+  {
+    id: "gcp-ace",
+    title: "Associate Cloud Engineer",
+    code: "ACE",
+    issuer: "Google Cloud",
+    vendor: "google",
+    status: "in-progress",
+    credentialUrl: "https://cloud.google.com/learn/certification/cloud-engineer",
+    badgeImageUrl: "https://images.credly.com/images/08096465-cbfc-4c3e-93e5-93c5aa61f23e/image.png",
+  },
+];

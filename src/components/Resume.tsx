@@ -12,6 +12,7 @@ import {
 } from "@/lib/resume";
 import type { Season } from "@/lib/season";
 import { cn } from "@/lib/utils";
+import { CertificationsSection } from "./Certifications";
 
 interface ExperienceTabProps {
   season?: Season;
@@ -108,6 +109,7 @@ export function ExperienceTab(_props: ExperienceTabProps) {
             <SkillsSection isPrinting={false} />
             <ExperienceSection isPrinting={false} />
             <ProjectsSection isPrinting={false} />
+            <CertificationsSection isPrinting={false} />
           </div>
         </article>
       </section>

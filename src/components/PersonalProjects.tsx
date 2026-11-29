@@ -7,24 +7,18 @@ import {
   RESUME_ACCENT,
   RESUME_ACCENT_MUTED,
   RESUME_CARD_GLOW,
-  RESUME_PROJECT_IDS,
   selectResumeProjects,
 } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 
 interface ProjectsSectionProps {
   isPrinting: boolean;
-  projectIds?: readonly string[];
 }
 
 export const ProjectsSection = memo(function ProjectsSection({
   isPrinting,
-  projectIds = RESUME_PROJECT_IDS,
 }: ProjectsSectionProps) {
-  const visibleProjects = useMemo(
-    () => selectResumeProjects(PROJECTS, projectIds),
-    [projectIds]
-  );
+  const visibleProjects = useMemo(() => selectResumeProjects(PROJECTS), []);
 
   if (visibleProjects.length === 0) {
     return null;
@@ -54,6 +48,8 @@ export const ProjectsSection = memo(function ProjectsSection({
           const isOrphanLast =
             visibleProjects.length % 2 === 1 &&
             idx === visibleProjects.length - 1;
+          const hasHighlights =
+            project.highlights && project.highlights.length > 0;
 
           if (isPrinting) {
             return (
@@ -93,9 +89,17 @@ export const ProjectsSection = memo(function ProjectsSection({
                   </div>
                 </div>
 
-                <p className="mt-0.5 text-[8pt] leading-snug text-slate-800">
-                  {project.description}
-                </p>
+                {hasHighlights ? (
+                  <ul className="mt-0.5 list-disc space-y-0.5 pl-3.5 text-[8pt] leading-snug text-slate-800">
+                    {project.highlights!.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-0.5 text-[8pt] leading-snug text-slate-800">
+                    {project.description}
+                  </p>
+                )}
 
                 <p className="mt-0.5 text-[8pt] text-slate-700">
                   <span className="font-semibold text-slate-950">Stack: </span>
@@ -136,9 +140,17 @@ export const ProjectsSection = memo(function ProjectsSection({
                     )}
                   </div>
 
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
+                  {hasHighlights ? (
+                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">
+                      {project.highlights!.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                      {project.description}
+                    </p>
+                  )}
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {project.stack.map((techItem) => (

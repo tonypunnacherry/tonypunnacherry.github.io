@@ -15,13 +15,23 @@ export interface ProjectItem {
   id: string;
   title: string;
   status?: ProjectStatus;
+  /** Short 1-line summary for portfolio cards */
   description: string;
+  /** Action-oriented bullet points specifically for the resume/PDF */
+  highlights?: string[];
   stack: string[];
+  /** e.g., "2026" or "Jan 2026 – Mar 2026" */
+  dateRange?: string;
+  /** Optional role/context badge, e.g., "Hackathon Winner" or "Open Source" */
+  context?: string;
   repoUrl?: string;
   liveUrl?: string;
   /** Controls whether this project is included in the default resume/PDF subset. Defaults to true. */
   resumeIncluded?: boolean;
+  /** Controls display priority on the resume (lower numbers appear first) */
+  resumeOrder?: number;
 }
+
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -29,20 +39,15 @@ export const PROJECTS: ProjectItem[] = [
     title: "CherryBook",
     status: "In Progress",
     description:
-      "A declarative no-code layout studio and data engine designed to be a one stop shop to build any digital artifact, from a single page application to a simple slide deck.",
+      "A declarative no-code layout studio and data engine designed to be a one-stop shop for building any digital artifact, from a single-page application to a slide deck.",
+    highlights: [
+      "Architected a declarative no-code layout studio and reactive data engine supporting multi-format artifacts from SPAs to slide decks.",
+      "Engineered modular client-side state and rendering pipelines using React, TypeScript, and Zustand.",
+    ],
     stack: ["React", "TypeScript", "Zustand", "Tailwind CSS"],
     repoUrl: "https://github.com",
     resumeIncluded: true,
-  },
-  {
-    id: "focus-husky",
-    title: "Focus Husky",
-    status: "Completed",
-    description:
-      "A gamified study tool that provides a virtual pet, designed to keep students on track with managing their assignments and administrative tasks.",
-    stack: ["TypeScript", "Electron"],
-    repoUrl: "https://github.com",
-    resumeIncluded: false,
+    resumeOrder: 1,
   },
   {
     id: "seattle-transit-sim",
@@ -50,60 +55,74 @@ export const PROJECTS: ProjectItem[] = [
     status: "Live",
     description:
       "Browser-based 3D simulation exploring real streets, elevation, and transit corridors using real-world map and elevation data.",
+    highlights: [
+      "Built a browser-based 3D simulation rendering real-world street networks, terrain elevation, and transit corridors in Three.js.",
+      "Integrated geospatial ingestion pipelines combining AWS Open Data elevation tiles with live road topology from the Overpass API.",
+    ],
     stack: ["Three.js", "AWS Open Data", "Overpass API"],
     liveUrl: "https://github.com",
     resumeIncluded: true,
+    resumeOrder: 2,
   },
   {
     id: "autoblade",
     title: "AutoBlade",
     status: "In Progress",
     description:
-      "A stateful dependency injection library that brings source generated design patterns and data persistence levels to stateful Java applications.",
+      "A stateful dependency injection library that brings source-generated design patterns and data persistence levels to stateful Java applications.",
+    highlights: [
+      "Engineered a stateful dependency injection library in Java and Dagger using compile-time source generation for boilerplate-free design patterns.",
+      "Implemented configurable data persistence layers to manage object lifecycles across stateful Java applications.",
+    ],
     stack: ["Java", "Dagger"],
     repoUrl: "https://github.com",
-    resumeIncluded: false,
-  },
-  {
-    id: "learntek",
-    title: "LearnTek",
-    status: "In Progress",
-    description:
-      "A learning platformed designed to streamline concept mapping, building knowledge trees, and learning management. Planned to include training modes for human study and AI agents.",
-    stack: ["TypeScript"],
-    repoUrl: "https://github.com",
-    resumeIncluded: false,
+    resumeIncluded: true,
+    resumeOrder: 3,
   },
   {
     id: "modhunt",
     title: "Modhunt",
     status: "Completed",
     description:
-      "A complex Minecraft mod that orchestrates the classic game of Manhunt. The mod automatically manages the game on any server with just a few commands.",
+      "A complex Minecraft mod that orchestrates the classic game of Manhunt, automatically managing match state and server rules with minimal commands.",
+    highlights: [
+      "Architected an automated multiplayer game-state engine in Java, Dagger, and Fabric to orchestrate real-time server matches.",
+    ],
     stack: ["Java", "Dagger", "Fabric"],
     repoUrl: "#",
-    resumeIncluded: false,
+    resumeIncluded: true,
+    resumeOrder: 4,
+  },
+  {
+    id: "focus-husky",
+    title: "Focus Husky",
+    status: "Completed",
+    description:
+      "A gamified study tool featuring a virtual pet companion to help students stay on track with assignments and administrative tasks.",
+    highlights: [
+      "Developed a cross-platform desktop productivity app in TypeScript and Electron featuring gamified task tracking and state persistence.",
+    ],
+    stack: ["TypeScript", "Electron"],
+    repoUrl: "https://github.com",
+    resumeIncluded: true,
+    resumeOrder: 5,
   },
   {
     id: "dream-journal",
     title: "AI Dream Journal",
     status: "Completed",
     description:
-      "A hackathon project that helps users maintain a journal of their dreams. It uses Amazon Bedrock for AI dream analysis and image generation, to enhance the journaling experience.",
+      "A hackathon project that helps users maintain a journal of their dreams, using Amazon Bedrock for AI dream analysis and image generation.",
+    highlights: [
+      "Built an AI-powered journaling app integrating Amazon Bedrock for automated dream theme analysis and generative artwork.",
+    ],
     stack: ["Svelte", "TypeScript", "Amazon Bedrock"],
     repoUrl: "#",
+    // Flip to true if you want a balanced 6-card (3x2) grid + Amazon Bedrock AI coverage
     resumeIncluded: false,
+    resumeOrder: 6,
   },
-  {
-    id: "mobilify",
-    title: "Mobilify",
-    status: "Completed",
-    description:
-      "• Built an inclusive travel and community platform designed to eliminate accessibility barriers for individuals with physical, sensory, and cognitive disabilities.",
-    stack: ["Vue", "Google Maps API"],
-    repoUrl: "#",
-    resumeIncluded: false,
-  },
+  // Remaining portfolio-only projects (resumeIncluded: false)
   {
     id: "pizza-launcher",
     title: "Pizza Launcher",
@@ -112,15 +131,25 @@ export const PROJECTS: ProjectItem[] = [
       "Custom desktop Minecraft launcher supporting vanilla and Fabric mod loaders with automated asset syncing and JVM launch management.",
     stack: ["Dart", "Flutter", "Desktop"],
     repoUrl: "https://github.com",
-    resumeIncluded: true,
+    resumeIncluded: false,
   },
   {
-    id: "tetris",
-    title: "Tetris",
+    id: "learntek",
+    title: "LearnTek",
+    status: "In Progress",
+    description:
+      "A learning platform designed to streamline concept mapping, knowledge trees, and learning management, with planned training modes for human study and AI agents.",
+    stack: ["TypeScript"],
+    repoUrl: "https://github.com",
+    resumeIncluded: false,
+  },
+  {
+    id: "mobilify",
+    title: "Mobilify",
     status: "Completed",
     description:
-      "An attempt to build a browser version of Tetris in just a couple of hours, without AI agent assistance.",
-    stack: ["JavaScript"],
+      "An inclusive travel and community platform designed to eliminate accessibility barriers for individuals with physical, sensory, and cognitive disabilities.",
+    stack: ["Vue", "Google Maps API"],
     repoUrl: "#",
     resumeIncluded: false,
   },
@@ -129,8 +158,18 @@ export const PROJECTS: ProjectItem[] = [
     title: "DMSG Generator",
     status: "Completed",
     description:
-      "This application is designed to analyze the effectiveness of mutation testing by building a Dynamic Mutant Subsumption Graph (DMSG) from a set of test results.",
+      "An analysis tool that evaluates mutation testing effectiveness by constructing a Dynamic Mutant Subsumption Graph (DMSG) from test suite results.",
     stack: ["Python"],
+    repoUrl: "#",
+    resumeIncluded: false,
+  },
+  {
+    id: "tetris",
+    title: "Tetris",
+    status: "Completed",
+    description:
+      "A lightweight browser implementation of Tetris built from scratch in vanilla JavaScript.",
+    stack: ["JavaScript"],
     repoUrl: "#",
     resumeIncluded: false,
   },

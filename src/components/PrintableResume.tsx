@@ -2,11 +2,11 @@ import { memo, type CSSProperties } from "react";
 import { GlobeIcon, MailIcon } from "lucide-react";
 import { PROJECTS } from "@/components/Projects";
 import {
+  CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
   PROFESSIONAL_SKILLS,
   RESUME_HEADER,
-  RESUME_PROJECT_IDS,
   TECHNICAL_SKILLS,
   selectResumeProjects,
   type HighlightSegment,
@@ -27,7 +27,10 @@ function renderPlainSegments(segments: HighlightSegment[]) {
 export const PrintableResume = memo(function PrintableResume({
   compaction = 1.0,
 }: PrintableResumeProps) {
-  const visibleProjects = selectResumeProjects(PROJECTS, RESUME_PROJECT_IDS);
+  const visibleProjects = selectResumeProjects(PROJECTS);
+  const completedCerts = CERTIFICATIONS.filter(
+    (cert) => cert.status !== "in-progress"
+  );
   const hasOddPersonalProjectCount = visibleProjects.length % 2 === 1;
 
   const printStyle = {
@@ -198,6 +201,8 @@ export const PrintableResume = memo(function PrintableResume({
               const isLastOddCard =
                 hasOddPersonalProjectCount &&
                 index === visibleProjects.length - 1;
+              const hasHighlights =
+                project.highlights && project.highlights.length > 0;
 
               return (
                 <div
@@ -208,13 +213,51 @@ export const PrintableResume = memo(function PrintableResume({
                   )}
                 >
                   <p className="print-project-title">{project.title}</p>
-                  <p className="print-project-desc">{project.description}</p>
+                  {hasHighlights ? (
+                    <ul className="print-bullets">
+                      {project.highlights!.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="print-project-desc">{project.description}</p>
+                  )}
                   <p className="print-project-tech">
                     <strong>Stack:</strong> {project.stack.join(", ")}
                   </p>
                 </div>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {completedCerts.length > 0 && (
+        <section
+          aria-labelledby="print-certifications-heading"
+          className="print-section"
+        >
+          <h2 id="print-certifications-heading" className="print-section-title">
+            Certifications
+          </h2>
+
+          <div className="print-projects-grid">
+            {completedCerts.map((cert) => (
+              <div key={cert.id} className="print-project-card">
+                <div className="print-row-head">
+                  <p className="print-item-sub">{cert.issuer}</p>
+                  {cert.code && (
+                    <span className="print-date">{cert.code}</span>
+                  )}
+                </div>
+                <p className="print-project-title">{cert.title}</p>
+                <p className="print-project-tech">
+                  Issued {cert.issuedDate}
+                  {cert.expiresDate ? ` • Expires ${cert.expiresDate}` : ""}
+                  {cert.credentialId ? ` • ID ${cert.credentialId}` : ""}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       )}
