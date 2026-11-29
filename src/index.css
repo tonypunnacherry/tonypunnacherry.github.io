@@ -1,0 +1,475 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shine: shine var(--duration) infinite linear;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%, 35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%, 85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    to {
+      background-position: 0% 0%;
+    }
+  }
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.985 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  *, *::before, *::after {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+.printable-resume {
+  display: none;
+  --print-compaction: 1.5;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  html,
+  body,
+  #root,
+  main,
+  section,
+  article,
+  .printable-resume,
+  .printable-resume * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root,
+  #root > div,
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .printable-resume {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    --section-gap: calc(8px * var(--print-compaction, 1.5));
+    --block-gap: calc(4.5px * var(--print-compaction, 1.5));
+    --grid-gap: calc(4.5px * var(--print-compaction, 1.5));
+  }
+
+  .printable-resume > :last-child,
+  .printable-resume > :last-child > :last-child,
+  .print-projects-grid > :last-child {
+    margin-bottom: 0 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-page-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0 0 var(--section-gap) 0;
+    padding: 0;
+  }
+
+  .print-header-main {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .print-name {
+    margin: 0;
+    font-size: 18pt;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #090d16;
+  }
+
+  .print-role-row {
+    margin: 3px 0 2px 0;
+    font-size: 9.5pt;
+    line-height: 1.3;
+    color: #1e293b;
+  }
+
+  .print-summary {
+    margin: 2px 0 0 0;
+    font-size: 8.8pt;
+    line-height: 1.35;
+    color: #334155;
+  }
+
+  .print-contacts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding-top: 3px;
+    font-size: 8.5pt;
+  }
+
+  .print-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #0f172a;
+    text-decoration: none;
+  }
+
+  .print-contact-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .print-section {
+    margin: var(--section-gap) 0 0 0;
+    padding: 0;
+  }
+
+  .print-section:first-of-type {
+    margin-top: 0;
+  }
+
+  .print-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .print-section-title {
+    margin: 0 0 var(--block-gap) 0;
+    padding: 0 0 3px 0;
+    border-bottom: 1.25px solid #0f3d4c;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0f3d4c;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-block {
+    margin: 0 0 var(--block-gap) 0;
+    padding: 0;
+  }
+
+  .print-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .print-job {
+    margin: 0 0 var(--section-gap) 0;
+    padding: 0;
+  }
+
+  .print-job:last-child {
+    margin-bottom: 0;
+  }
+
+  .print-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-item-title {
+    margin: 0;
+    font-size: 10pt;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #090d16;
+  }
+
+  .print-item-sub {
+    margin: 1px 0 0 0;
+    font-size: 8.8pt;
+    line-height: 1.3;
+    color: #334155;
+  }
+
+  .print-date {
+    font-size: 8.5pt;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .print-coursework {
+    margin: var(--block-gap) 0 0 0;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    color: #1e293b;
+  }
+
+  .print-skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--block-gap);
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-skill-line {
+    margin: 0;
+    font-size: 8.6pt;
+    line-height: 1.35;
+    color: #1e293b;
+  }
+
+  .print-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: var(--block-gap) 0;
+    padding: 0;
+    font-size: 8.8pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-metric-value {
+    font-weight: 700;
+    color: #090d16;
+  }
+
+  .print-metric-label {
+    color: #334155;
+  }
+
+  .print-bullets {
+    list-style-type: disc;
+    list-style-position: outside;
+    margin: var(--block-gap) 0;
+    padding: 0 0 0 18px;
+    font-size: 8.6pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+
+  .print-bullets li {
+    margin: 0 0 calc(2px * var(--print-compaction, 1.5)) 0;
+    padding: 0;
+  }
+
+  .print-bullets li:last-child {
+    margin-bottom: 0;
+  }
+
+  .print-key-projects {
+    margin: var(--block-gap) 0 var(--section-gap) 0;
+    padding: 0;
+  }
+
+  .print-sub-heading {
+    margin: 0 0 var(--block-gap) 0;
+    padding: 0;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #475569;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-project-card {
+    border: 1px solid #cbd5e1;
+    padding: calc(3.5px * var(--print-compaction, 1.5)) calc(5px * var(--print-compaction, 1.5));
+    margin: 0;
+    background: #ffffff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-project-card-full {
+    grid-column: 1 / -1;
+  }
+
+  .print-project-title {
+    margin: 0 0 2px 0;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #090d16;
+  }
+
+  .print-project-desc {
+    margin: 0 0 3.5px 0;
+    font-size: 7.8pt;
+    line-height: 1.32;
+    color: #334155;
+  }
+
+  .print-project-tech {
+    margin: 0;
+    font-size: 7.6pt;
+    line-height: 1.3;
+    color: #475569;
+  }
+
+  [data-no-print="true"],
+  .print\:hidden,
+  canvas,
+  svg:not(.print-contact-icon) {
+    display: none !important;
+  }
+}

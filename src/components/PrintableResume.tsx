@@ -1,0 +1,223 @@
+import { memo, type CSSProperties } from "react";
+import { GlobeIcon, MailIcon } from "lucide-react";
+import { PROJECTS } from "@/components/Projects";
+import {
+  EDUCATION,
+  EXPERIENCE,
+  PROFESSIONAL_SKILLS,
+  RESUME_HEADER,
+  RESUME_PROJECT_IDS,
+  TECHNICAL_SKILLS,
+  selectResumeProjects,
+  type HighlightSegment,
+} from "@/lib/resume";
+import { cn } from "@/lib/utils";
+
+export interface PrintableResumeProps {
+  /** Vertical spacing scale factor for print mode. */
+  compaction?: number;
+}
+
+function renderPlainSegments(segments: HighlightSegment[]) {
+  return segments.map((seg, idx) => (
+    <span key={`${idx}-${seg.text.slice(0, 16)}`}>{seg.text}</span>
+  ));
+}
+
+export const PrintableResume = memo(function PrintableResume({
+  compaction = 1.0,
+}: PrintableResumeProps) {
+  const visibleProjects = selectResumeProjects(PROJECTS, RESUME_PROJECT_IDS);
+  const hasOddPersonalProjectCount = visibleProjects.length % 2 === 1;
+
+  const printStyle = {
+    "--print-compaction": String(compaction),
+  } as CSSProperties;
+
+  return (
+    <div
+      id="printable-resume-root"
+      aria-label="Printable Resume"
+      className="printable-resume"
+      style={printStyle}
+    >
+      <header className="print-header">
+        <div className="print-header-main">
+          <h1 className="print-name">{RESUME_HEADER.name}</h1>
+          <p className="print-role-row">
+            <strong>{RESUME_HEADER.title}</strong>
+            <span> • </span>
+            <span>{RESUME_HEADER.location}</span>
+          </p>
+          <p className="print-summary">{RESUME_HEADER.summary}</p>
+        </div>
+
+        <div className="print-contacts">
+          {RESUME_HEADER.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target={link.kind === "email" ? undefined : "_blank"}
+              rel={link.kind === "email" ? undefined : "noreferrer"}
+              className="print-contact-link"
+            >
+              {link.kind === "email" ? (
+                <MailIcon className="print-contact-icon" aria-hidden="true" />
+              ) : (
+                <GlobeIcon className="print-contact-icon" aria-hidden="true" />
+              )}
+              <span>{link.displayText}</span>
+            </a>
+          ))}
+        </div>
+      </header>
+
+      <section aria-labelledby="print-education-heading" className="print-section">
+        <h2 id="print-education-heading" className="print-section-title">
+          Education
+        </h2>
+
+        {EDUCATION.map((edu) => (
+          <div key={edu.id} className="print-block">
+            <div className="print-row-head">
+              <div>
+                <h3 className="print-item-title">{edu.degree}</h3>
+                <p className="print-item-sub">
+                  {edu.school} • <span>{edu.location}</span>
+                </p>
+              </div>
+              <time className="print-date">{edu.period}</time>
+            </div>
+
+            {edu.coursework && edu.coursework.length > 0 && (
+              <p className="print-coursework">
+                <strong>Relevant Coursework:</strong> {edu.coursework.join(", ")}
+              </p>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="print-skills-heading" className="print-section">
+        <h2 id="print-skills-heading" className="print-section-title">
+          Technical Skills
+        </h2>
+
+        <div className="print-skills-list">
+          {TECHNICAL_SKILLS.map((group) => (
+            <p key={group.label} className="print-skill-line">
+              <strong>{group.label}:</strong> {group.items.join(", ")}
+            </p>
+          ))}
+          <p className="print-skill-line">
+            <strong>Engineering &amp; Collaboration:</strong>{" "}
+            {PROFESSIONAL_SKILLS.join(", ")}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="print-experience-heading" className="print-section">
+        <h2 id="print-experience-heading" className="print-section-title">
+          Work Experience
+        </h2>
+
+        {EXPERIENCE.map((job, jobIndex) => {
+          const shouldBreakBefore =
+            Boolean(job.pageBreakBeforeInPrint) && jobIndex > 0;
+
+          return (
+            <article
+              key={job.id}
+              className={cn(
+                "print-job",
+                shouldBreakBefore && "print-page-break-before"
+              )}
+            >
+              <div className="print-row-head">
+                <div>
+                  <h3 className="print-item-title">{job.role}</h3>
+                  <p className="print-item-sub">
+                    {job.company} — <span>{job.location}</span>
+                  </p>
+                </div>
+                <time className="print-date">{job.period}</time>
+              </div>
+
+              {job.metrics && job.metrics.length > 0 && (
+                <div className="print-metrics">
+                  {job.metrics.map((metric) => (
+                    <span key={metric.label} className="print-metric-item">
+                      <strong className="print-metric-value">
+                        {metric.value}
+                      </strong>{" "}
+                      <span className="print-metric-label">{metric.label}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <ul className="print-bullets">
+                {job.highlights.map((segments, idx) => (
+                  <li key={`${job.id}-b-${idx}`}>
+                    {renderPlainSegments(segments)}
+                  </li>
+                ))}
+              </ul>
+
+              {job.projects.length > 0 && (
+                <div className="print-key-projects">
+                  <h4 className="print-sub-heading">Key Projects</h4>
+                  <div className="print-projects-grid">
+                    {job.projects.map((proj) => (
+                      <div key={proj.name} className="print-project-card">
+                        <p className="print-project-title">{proj.name}</p>
+                        <p className="print-project-desc">{proj.summary}</p>
+                        <p className="print-project-tech">
+                          <strong>Tech:</strong> {proj.tech.join(", ")}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </section>
+
+      {visibleProjects.length > 0 && (
+        <section
+          aria-labelledby="print-projects-heading"
+          className="print-section print-projects-section"
+        >
+          <h2 id="print-projects-heading" className="print-section-title">
+            Personal Projects
+          </h2>
+          <div className="print-projects-grid">
+            {visibleProjects.map((project, index) => {
+              const isLastOddCard =
+                hasOddPersonalProjectCount &&
+                index === visibleProjects.length - 1;
+
+              return (
+                <div
+                  key={project.id}
+                  className={cn(
+                    "print-project-card",
+                    isLastOddCard && "print-project-card-full"
+                  )}
+                >
+                  <p className="print-project-title">{project.title}</p>
+                  <p className="print-project-desc">{project.description}</p>
+                  <p className="print-project-tech">
+                    <strong>Stack:</strong> {project.stack.join(", ")}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+});
