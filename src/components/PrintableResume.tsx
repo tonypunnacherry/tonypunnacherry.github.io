@@ -188,6 +188,36 @@ export const PrintableResume = memo(function PrintableResume({
         })}
       </section>
 
+      {completedCerts.length > 0 && (
+        <section
+          aria-labelledby="print-certifications-heading"
+          className="print-section"
+        >
+          <h2 id="print-certifications-heading" className="print-section-title">
+            Certifications
+          </h2>
+
+          <div className="print-projects-grid">
+            {completedCerts.map((cert) => (
+              <div key={cert.id} className="print-project-card">
+                <div className="print-row-head">
+                  <p className="print-item-sub">{cert.issuer}</p>
+                  {cert.code && (
+                    <span className="print-date">{cert.code}</span>
+                  )}
+                </div>
+                <p className="print-project-title">{cert.title}</p>
+                <p className="print-project-tech">
+                  Issued {cert.issuedDate}
+                  {cert.expiresDate ? ` • Expires ${cert.expiresDate}` : ""}
+                  {cert.credentialId ? ` • ID ${cert.credentialId}` : ""}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {visibleProjects.length > 0 && (
         <section
           aria-labelledby="print-projects-heading"
@@ -223,41 +253,11 @@ export const PrintableResume = memo(function PrintableResume({
                     <p className="print-project-desc">{project.description}</p>
                   )}
                   <p className="print-project-tech">
-                    <strong>Stack:</strong> {project.stack.join(", ")}
+                    <strong>Tech:</strong> {project.stack.join(", ")}
                   </p>
                 </div>
               );
             })}
-          </div>
-        </section>
-      )}
-
-      {completedCerts.length > 0 && (
-        <section
-          aria-labelledby="print-certifications-heading"
-          className="print-section"
-        >
-          <h2 id="print-certifications-heading" className="print-section-title">
-            Certifications
-          </h2>
-
-          <div className="print-projects-grid">
-            {completedCerts.map((cert) => (
-              <div key={cert.id} className="print-project-card">
-                <div className="print-row-head">
-                  <p className="print-item-sub">{cert.issuer}</p>
-                  {cert.code && (
-                    <span className="print-date">{cert.code}</span>
-                  )}
-                </div>
-                <p className="print-project-title">{cert.title}</p>
-                <p className="print-project-tech">
-                  Issued {cert.issuedDate}
-                  {cert.expiresDate ? ` • Expires ${cert.expiresDate}` : ""}
-                  {cert.credentialId ? ` • ID ${cert.credentialId}` : ""}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
       )}

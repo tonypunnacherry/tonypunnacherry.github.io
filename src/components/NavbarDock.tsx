@@ -23,9 +23,9 @@ const DATA = {
   ],
   contact: {
     social: {
-      GitHub: { name: "GitHub", url: "#", icon: FaGithub },
-      LinkedIn: { name: "LinkedIn", url: "#", icon: FaLinkedin },
-      email: { name: "Send Email", url: "#", icon: MailIcon },
+      GitHub: { name: "GitHub", url: "https://github.com/tonypunnacherry", icon: FaGithub },
+      LinkedIn: { name: "LinkedIn", url: "https://www.linkedin.com/in/tony-punnacherry/", icon: FaLinkedin },
+      email: { name: "Send Email", url: "mailto:punnacherry.tony@gmail.com", icon: MailIcon },
     },
   },
 };

@@ -109,13 +109,14 @@ export const EDUCATION: EducationItem[] = [
     location: "Seattle, WA",
     period: "2023 — 2025",
     coursework: [
-      "Computer Programming",
       "Foundations of Computing",
       "Discrete Mathematics & Statistics",
       "Software Design & Implementation",
       "System & Software Tools",
       "Data Structures & Algorithms",
-      "Hardware/Software Interface",
+      "Database Internals",
+      "Deep Learning & Artificial Intelligence",
+      "Computer Security",
     ],
   },
 ];
@@ -127,12 +128,13 @@ export const PROFESSIONAL_SKILLS: string[] = [
   "Agile / Scrum Delivery",
   "Code Review & Mentorship",
   "Root-Cause Debugging",
+  "Test-Driven Development",
 ];
 
 export const TECHNICAL_SKILLS: SkillCategory[] = [
   {
     label: "Languages",
-    items: ["C#", "TypeScript", "JavaScript", "Python", "SQL", "Dart"],
+    items: ["C#", "TypeScript", "JavaScript", "Python", "Java", "SQL", "Dart"],
   },
   {
     label: "Frontend",
@@ -140,14 +142,14 @@ export const TECHNICAL_SKILLS: SkillCategory[] = [
   },
   {
     label: "Backend & Cloud",
-    items: [".NET", "Node.js", "REST APIs", "Azure", "PostgreSQL", "Docker"],
+    items: [".NET", "Node.js", "REST APIs", "Azure", "Cosmos DB", "Terraform", "PostgreSQL", "Docker", "Kubernetes", "GCP"],
   },
   {
     label: "Tools & Practices",
     items: [
       "Git",
       "GitHub Actions",
-      "CI/CD",
+      "Azure DevOps Pipelines",
       "Linux",
       "Unit & Integration Testing",
     ],
@@ -265,7 +267,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         name: "Costco Personal Shopping Assistant",
         summary:
-          "Proposed and prototyped a full-stack shopping planner and assistant that helps members plan events and build Costco shopping lists.",
+          "Proposed and prototyped a full-stack shopping planner and assistant that helps members plan events and build Costco shopping lists. The prototype and idea was pitched to the Costco CIO and VPs.",
         tech: ["React", "Node.js", "PostgreSQL"],
       },
     ],

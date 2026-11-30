@@ -108,8 +108,8 @@ export function ExperienceTab(_props: ExperienceTabProps) {
 
             <SkillsSection isPrinting={false} />
             <ExperienceSection isPrinting={false} />
-            <ProjectsSection isPrinting={false} />
             <CertificationsSection isPrinting={false} />
+            <ProjectsSection isPrinting={false} />
           </div>
         </article>
       </section>

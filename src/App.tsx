@@ -81,7 +81,7 @@ function PortfolioShell() {
 
       <SeasonDock season={season} onChangeSeason={setSeason} />
 
-      <main className="relative z-10 mx-auto max-w-4xl bg-white px-6 pt-16">
+      <main className="relative z-10 mx-auto max-w-4xl bg-white/80 lg:bg-white px-6 pt-16">
         <Routes>
           <Route
             path="/"

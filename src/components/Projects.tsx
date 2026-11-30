@@ -45,22 +45,20 @@ export const PROJECTS: ProjectItem[] = [
       "Engineered modular client-side state and rendering pipelines using React, TypeScript, and Zustand.",
     ],
     stack: ["React", "TypeScript", "Zustand", "Tailwind CSS"],
-    repoUrl: "https://github.com",
     resumeIncluded: true,
     resumeOrder: 1,
   },
   {
     id: "seattle-transit-sim",
     title: "3D Driving & Transit Simulator",
-    status: "Live",
+    status: "Completed",
     description:
       "Browser-based 3D simulation exploring real streets, elevation, and transit corridors using real-world map and elevation data.",
     highlights: [
       "Built a browser-based 3D simulation rendering real-world street networks, terrain elevation, and transit corridors in Three.js.",
-      "Integrated geospatial ingestion pipelines combining AWS Open Data elevation tiles with live road topology from the Overpass API.",
+      "Integrated geospatial ingestion pipelines combining AWS elevation data with live road data from the Overpass API.",
     ],
     stack: ["Three.js", "AWS Open Data", "Overpass API"],
-    liveUrl: "https://github.com",
     resumeIncluded: true,
     resumeOrder: 2,
   },
@@ -75,7 +73,6 @@ export const PROJECTS: ProjectItem[] = [
       "Implemented configurable data persistence layers to manage object lifecycles across stateful Java applications.",
     ],
     stack: ["Java", "Dagger"],
-    repoUrl: "https://github.com",
     resumeIncluded: true,
     resumeOrder: 3,
   },
@@ -87,9 +84,9 @@ export const PROJECTS: ProjectItem[] = [
       "A complex Minecraft mod that orchestrates the classic game of Manhunt, automatically managing match state and server rules with minimal commands.",
     highlights: [
       "Architected an automated multiplayer game-state engine in Java, Dagger, and Fabric to orchestrate real-time server matches.",
+      "The engine provides a feature-based pattern to help players customize their server rules and try different gamemodes."
     ],
     stack: ["Java", "Dagger", "Fabric"],
-    repoUrl: "#",
     resumeIncluded: true,
     resumeOrder: 4,
   },
@@ -100,10 +97,10 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A gamified study tool featuring a virtual pet companion to help students stay on track with assignments and administrative tasks.",
     highlights: [
-      "Developed a cross-platform desktop productivity app in TypeScript and Electron featuring gamified task tracking and state persistence.",
+      "Developed a gamified, cross-platform desktop productivity app in TypeScript and Electron.",
+      "The app includes a virtual pet overlay on your desktop and keeps track of your study tasks."
     ],
     stack: ["TypeScript", "Electron"],
-    repoUrl: "https://github.com",
     resumeIncluded: true,
     resumeOrder: 5,
   },
@@ -117,7 +114,6 @@ export const PROJECTS: ProjectItem[] = [
       "Built an AI-powered journaling app integrating Amazon Bedrock for automated dream theme analysis and generative artwork.",
     ],
     stack: ["Svelte", "TypeScript", "Amazon Bedrock"],
-    repoUrl: "#",
     // Flip to true if you want a balanced 6-card (3x2) grid + Amazon Bedrock AI coverage
     resumeIncluded: false,
     resumeOrder: 6,
@@ -130,7 +126,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Custom desktop Minecraft launcher supporting vanilla and Fabric mod loaders with automated asset syncing and JVM launch management.",
     stack: ["Dart", "Flutter", "Desktop"],
-    repoUrl: "https://github.com",
     resumeIncluded: false,
   },
   {
@@ -140,7 +135,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A learning platform designed to streamline concept mapping, knowledge trees, and learning management, with planned training modes for human study and AI agents.",
     stack: ["TypeScript"],
-    repoUrl: "https://github.com",
     resumeIncluded: false,
   },
   {
@@ -150,7 +144,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "An inclusive travel and community platform designed to eliminate accessibility barriers for individuals with physical, sensory, and cognitive disabilities.",
     stack: ["Vue", "Google Maps API"],
-    repoUrl: "#",
     resumeIncluded: false,
   },
   {
@@ -160,7 +153,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "An analysis tool that evaluates mutation testing effectiveness by constructing a Dynamic Mutant Subsumption Graph (DMSG) from test suite results.",
     stack: ["Python"],
-    repoUrl: "#",
     resumeIncluded: false,
   },
   {
@@ -170,7 +162,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A lightweight browser implementation of Tetris built from scratch in vanilla JavaScript.",
     stack: ["JavaScript"],
-    repoUrl: "#",
     resumeIncluded: false,
   },
 ];
@@ -212,8 +203,8 @@ export function ProjectsTab({ season }: ProjectsTabProps) {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {PROJECTS.map((project, index) => (
-          <BlurFade key={project.id} delay={0.2 + index * 0.06} inView>
+        {PROJECTS.map(project => (
+          <BlurFade key={project.id} delay={0.2} inView>
             <MagicCard
               gradientColor={`${theme.particleColors[0]}22`}
               gradientFrom={theme.particleColors[0]}
