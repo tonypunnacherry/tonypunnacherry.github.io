@@ -1,6 +1,5 @@
 import {
   CameraIcon,
-  CompassIcon,
   ConstructionIcon,
   Gamepad2Icon,
   MapPinIcon,

@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, FolderGit2Icon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { MagicCard } from "@/components/ui/magic-card";
 import { SEASON_THEMES, type Season } from "@/lib/season";

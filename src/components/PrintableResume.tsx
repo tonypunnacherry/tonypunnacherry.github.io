@@ -1,6 +1,6 @@
 import { memo, type CSSProperties } from "react";
 import { GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
-import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { LinkedInLogoIcon } from "@radix-ui/react-icons";
 import { PROJECTS } from "@/components/Projects";
 import {
   CERTIFICATIONS,

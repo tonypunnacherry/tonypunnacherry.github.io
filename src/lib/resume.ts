@@ -1,6 +1,6 @@
 import type { ProjectItem } from "@/components/Projects";
 
-export type ResumeLinkKind = "email" | "github" | "linkedin" | "website";
+export type ResumeLinkKind = "email" | "phone" | "linkedin" | "website";
 
 export interface ResumeLink {
   label: string;

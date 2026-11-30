@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Dock, DockIcon } from "@/components/ui/dock";
 
-export type TabId = "overview" | "projects" | "experience" | "adventures";
+export type TabId = "overview" | "projects" | "resume" | "adventures";
 
 const DATA = {
   navbar: [

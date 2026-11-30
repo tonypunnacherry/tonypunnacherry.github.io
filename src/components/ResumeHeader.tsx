@@ -6,7 +6,7 @@ import {
   PrinterIcon,
   PhoneIcon,
 } from "lucide-react";
-import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { LinkedInLogoIcon } from "@radix-ui/react-icons";
 import { Button } from "@/components/ui/button";
 import {
   RESUME_ACCENT,

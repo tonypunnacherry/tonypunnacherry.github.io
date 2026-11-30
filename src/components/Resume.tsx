@@ -3,7 +3,6 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { ResumeHeader } from "@/components/ResumeHeader";
 import { SkillsSection } from "@/components/Skills";
 import { ExperienceSection } from "@/components/Experience";
-import { ProjectsSection } from "./PersonalProjects";
 import { PrintableResume } from "./PrintableResume";
 import {
   EDUCATION,

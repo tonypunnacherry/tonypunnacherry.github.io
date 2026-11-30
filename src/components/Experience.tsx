@@ -21,22 +21,10 @@ interface ExperienceSectionProps {
 
 function renderHighlight(
   seg: HighlightSegment,
-  index: number,
-  isPrinting: boolean
+  index: number
 ) {
   if (!seg.highlight) {
     return <span key={`txt-${index}-${seg.text.slice(0, 16)}`}>{seg.text}</span>;
-  }
-
-  if (isPrinting) {
-    return (
-      <strong
-        key={`prt-${index}-${seg.text.slice(0, 16)}`}
-        className="font-semibold text-slate-950"
-      >
-        {seg.text}
-      </strong>
-    );
   }
 
   const key = `hl-${index}-${seg.text.slice(0, 20)}`;
