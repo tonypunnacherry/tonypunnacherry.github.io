@@ -44,7 +44,7 @@ export const PROJECTS: ProjectItem[] = [
       "Architected a declarative no-code layout studio and reactive data engine supporting multi-format artifacts from SPAs to slide decks.",
       "Engineered modular client-side state and rendering pipelines using React, TypeScript, and Zustand.",
     ],
-    stack: ["React", "TypeScript", "Zustand", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
     resumeIncluded: true,
     resumeOrder: 1,
   },
@@ -100,7 +100,7 @@ export const PROJECTS: ProjectItem[] = [
       "Developed a gamified, cross-platform desktop productivity app in TypeScript and Electron.",
       "The app includes a virtual pet overlay on your desktop and keeps track of your study tasks."
     ],
-    stack: ["TypeScript", "Electron"],
+    stack: ["TypeScript", "React", "Electron"],
     resumeIncluded: true,
     resumeOrder: 5,
   },
@@ -182,13 +182,6 @@ export function ProjectsTab({ season }: ProjectsTabProps) {
         className={cn("space-y-3 print:space-y-2", RESUME_SPACING.majorSectionBreakPrint)}
     >
       <div className="space-y-2">
-        <BlurFade delay={0.05} inView>
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <FolderGit2Icon className="size-3.5 text-primary" />
-            <span>Selected Work</span>
-          </div>
-        </BlurFade>
-
         <BlurFade delay={0.1} inView>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Projects

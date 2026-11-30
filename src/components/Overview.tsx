@@ -96,8 +96,16 @@ export function OverviewTab({ season, onNavigate }: OverviewTabProps) {
         <BlurFade delay={0.24} inView>
           <div className="pt-1">
             <Button
+              onClick={() => onNavigate("resume")}
+              className="rounded-full px-5"
+            >
+              View My Resume
+              <ArrowUpRightIcon className="ml-1.5 size-4" />
+            </Button>
+            <Button
               onClick={() => onNavigate("projects")}
               className="rounded-full px-5"
+              variant="secondary"
             >
               See Projects
               <ArrowUpRightIcon className="ml-1.5 size-4" />

@@ -192,25 +192,20 @@ export const ExperienceSection = memo(function ExperienceSection({
                   </div>
                 )}
 
-                <ul className="mt-3.5 space-y-2 text-sm leading-relaxed text-foreground/85 print:mt-1.5 print:list-disc print:space-y-0.5 print:pl-4 print:text-[8.8pt] print:leading-snug print:text-slate-900">
+                <ul className="mt-3.5 space-y-2 text-sm leading-relaxed text-foreground/85">
                   {job.highlights.map((segments, bulletIdx) => {
                     const bulletKey =
                       segments.map((s) => s.text).join("").slice(0, 24) ||
                       `b-${bulletIdx}`;
                     return (
-                      <li
-                        key={bulletKey}
-                        className="flex items-start gap-2.5 print:list-item print:gap-0"
-                      >
+                      <li key={bulletKey} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
                           style={{ backgroundColor: RESUME_ACCENT }}
-                          className="mt-2 size-1.5 shrink-0 rounded-full print:hidden"
+                          className="mt-2 size-1.5 shrink-0 rounded-full"
                         />
                         <span className="min-w-0 flex-1">
-                          {segments.map((seg, segIdx) =>
-                            renderHighlight(seg, segIdx, isPrinting)
-                          )}
+                          {segments.map((seg, segIdx) => renderHighlight(seg, segIdx))}
                         </span>
                       </li>
                     );
@@ -219,72 +214,67 @@ export const ExperienceSection = memo(function ExperienceSection({
               </div>
 
               {job.projects.length > 0 && (
-                <div className="mt-4 space-y-2 pl-4 sm:pl-5 print:mt-2 print:space-y-1 print:pl-0">
-                  <p className="resume-keep-with-next text-[11px] font-bold tracking-wider text-muted-foreground uppercase print:text-[8.5pt] print:text-[#0f3d4c]">
-                    Key Projects
+                <div className="mt-4 space-y-2 pl-4 sm:pl-5">
+                  <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
+                    Key Accomplishments
                   </p>
-                  <div className="grid gap-2.5 sm:grid-cols-2 print:grid-cols-2 print:gap-2">
-                    {job.projects.map((proj, idx) =>
-                      isPrinting ? (
-                        <div
-                          key={proj.name}
-                          className="resume-no-split border border-slate-300 bg-white px-2.5 py-1.5"
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    {job.projects.map((proj, idx) => (
+                      <BlurFade
+                        key={proj.name}
+                        inView
+                        delay={idx * 0.05}
+                        className="h-full"
+                      >
+                        <MagicCard
+                          gradientColor={RESUME_CARD_GLOW}
+                          gradientFrom={RESUME_ACCENT}
+                          gradientTo={RESUME_ACCENT_MUTED}
+                          className="h-full rounded-xl p-3.5"
                         >
-                          <p className="text-[8.8pt] font-semibold text-slate-950">
+                          <p className="text-xs font-semibold text-foreground">
                             {proj.name}
                           </p>
-                          <p className="mt-0.5 text-[8pt] leading-snug text-slate-800">
-                            {proj.summary}
-                          </p>
-                          <p className="mt-1 text-[8pt] text-slate-700">
-                            <span className="font-semibold text-slate-950">
-                              Tech:{" "}
-                            </span>
-                            {proj.tech.join(", ")}
-                          </p>
-                        </div>
-                      ) : (
-                        <BlurFade
-                          key={proj.name}
-                          inView
-                          delay={idx * 0.05}
-                          className="h-full"
-                        >
-                          <MagicCard
-                            gradientColor={RESUME_CARD_GLOW}
-                            gradientFrom={RESUME_ACCENT}
-                            gradientTo={RESUME_ACCENT_MUTED}
-                            className="resume-no-split h-full rounded-xl p-3.5"
-                          >
-                            <p className="text-xs font-semibold text-foreground">
-                              {proj.name}
-                            </p>
+
+                          {proj.summary && (
                             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                               {proj.summary}
                             </p>
-                            <div className="mt-2.5 flex flex-wrap gap-1.5">
-                              {proj.tech.map((t) => (
-                                <span
-                                  key={t}
-                                  className="rounded-md border border-border/70 bg-background/90 px-2 py-0.5 text-[10px] font-medium text-foreground/90"
-                                >
-                                  {t}
-                                </span>
+                          )}
+
+                          {proj.bullets && proj.bullets.length > 0 && (
+                            <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-muted-foreground">
+                              {proj.bullets.map((bullet, bulletIdx) => (
+                                <li key={bulletIdx} className="flex items-start gap-2">
+                                  <span
+                                    aria-hidden="true"
+                                    style={{ backgroundColor: RESUME_ACCENT }}
+                                    className="mt-1.5 size-1 shrink-0 rounded-full"
+                                  />
+                                  <span className="min-w-0 flex-1">{bullet}</span>
+                                </li>
                               ))}
-                            </div>
-                          </MagicCard>
-                        </BlurFade>
-                      )
-                    )}
+                            </ul>
+                          )}
+
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            {proj.tech.map((t) => (
+                              <span
+                                key={t}
+                                className="rounded-md border border-border/70 bg-background/90 px-2 py-0.5 text-[10px] font-medium text-foreground/90"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </MagicCard>
+                      </BlurFade>
+                    ))}
                   </div>
                 </div>
               )}
             </article>
           );
-
-          if (isPrinting) {
-            return articleContent;
-          }
 
           return (
             <BlurFade key={job.id} inView delay={jobIdx * 0.05}>

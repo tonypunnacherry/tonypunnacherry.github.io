@@ -16,13 +16,14 @@ import { SideGraphics } from "./components/SideGraphics";
 import { OverviewTab } from "./components/Overview";
 import { ProjectsTab } from "./components/Projects";
 import { ExperienceTab } from "./components/Resume";
+import { AdventuresTab } from "./components/Adventures";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ScrollProgress } from "./components/ui/scroll-progress";
 
 const TAB_PATHS: Record<TabId, string> = {
   overview: "/",
   projects: "/projects",
-  experience: "/experience",
+  resume: "/resume",
   adventures: "/adventures",
 };
 
@@ -30,8 +31,8 @@ function pathnameToTab(pathname: string): TabId {
   switch (pathname) {
     case "/projects":
       return "projects";
-    case "/experience":
-      return "experience";
+    case "/resume":
+      return "resume";
     case "/adventures":
       return "adventures";
     case "/":
@@ -88,8 +89,8 @@ function PortfolioShell() {
             element={<OverviewTab season={season} onNavigate={handleSelectTab} />}
           />
           <Route path="/projects" element={<ProjectsTab season={season} />} />
-          <Route path="/experience" element={<ExperienceTab season={season} />} />
-          <Route path="/adventures" element={<section>Adventures</section>} />
+          <Route path="/resume" element={<ExperienceTab season={season} />} />
+          <Route path="/adventures" element={<AdventuresTab season={season} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

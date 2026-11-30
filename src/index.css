@@ -43,6 +43,7 @@
     from {
       transform: translateX(0);
     }
+
     to {
       transform: translateX(calc(-100% - var(--gap)));
     }
@@ -52,6 +53,7 @@
     from {
       transform: translateY(0);
     }
+
     to {
       transform: translateY(calc(-100% - var(--gap)));
     }
@@ -67,12 +69,17 @@
     0% {
       transform: translateZ(0) rotate(0);
     }
-    15%, 35% {
+
+    15%,
+    35% {
       transform: translateZ(0) rotate(90deg);
     }
-    65%, 85% {
+
+    65%,
+    85% {
       transform: translateZ(0) rotate(270deg);
     }
+
     100% {
       transform: translateZ(0) rotate(360deg);
     }
@@ -82,9 +89,11 @@
     0% {
       background-position: 0% 0%;
     }
+
     50% {
       background-position: 100% 100%;
     }
+
     to {
       background-position: 0% 0%;
     }
@@ -137,7 +146,10 @@
 }
 
 @layer base {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     @apply border-border outline-ring/50;
   }
 
@@ -171,7 +183,7 @@
   html,
   body,
   #root,
-  #root > div,
+  #root>div,
   main {
     margin: 0 !important;
     padding: 0 !important;
@@ -200,9 +212,9 @@
     --grid-gap: calc(4.5px * var(--print-compaction, 1.5));
   }
 
-  .printable-resume > :last-child,
-  .printable-resume > :last-child > :last-child,
-  .print-projects-grid > :last-child {
+  .printable-resume> :last-child,
+  .printable-resume> :last-child> :last-child,
+  .print-projects-grid> :last-child {
     margin-bottom: 0 !important;
     break-after: avoid;
     page-break-after: avoid;
@@ -217,14 +229,14 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
+    gap: 24px;
     margin: 0 0 var(--section-gap) 0;
     padding: 0;
   }
 
   .print-header-main {
-    min-width: 0;
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 240px;
   }
 
   .print-name {
@@ -251,9 +263,11 @@
 
   .print-contacts {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
+    gap: 5px 14px;
+    max-width: 340px;
     padding-top: 3px;
     font-size: 8.5pt;
   }
@@ -261,9 +275,10 @@
   .print-contact-link {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     color: #0f172a;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .print-contact-icon {
@@ -457,6 +472,25 @@
     font-size: 7.8pt;
     line-height: 1.32;
     color: #334155;
+  }
+
+  .print-project-bullets {
+    list-style-type: disc;
+    list-style-position: outside;
+    margin: 0 0 3.5px 0;
+    padding: 0 0 0 14px;
+    font-size: 7.8pt;
+    line-height: 1.32;
+    color: #334155;
+  }
+
+  .print-project-bullets li {
+    margin: 0 0 calc(1.5px * var(--print-compaction, 1.5)) 0;
+    padding: 0;
+  }
+
+  .print-project-bullets li:last-child {
+    margin-bottom: 0;
   }
 
   .print-project-tech {

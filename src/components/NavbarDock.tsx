@@ -17,8 +17,8 @@ export type TabId = "overview" | "projects" | "experience" | "adventures";
 const DATA = {
   navbar: [
     { id: "overview" as TabId, icon: HomeIcon, label: "About Me" },
-    { id: "projects" as TabId, icon: FolderGit2Icon, label: "Coding Projects" },
-    { id: "experience" as TabId, icon: BriefcaseIcon, label: "Professional Experience" },
+    { id: "projects" as TabId, icon: FolderGit2Icon, label: "Projects" },
+    { id: "resume" as TabId, icon: BriefcaseIcon, label: "Resume" },
     { id: "adventures" as TabId, icon: CompassIcon, label: "Adventures" },
   ],
   contact: {

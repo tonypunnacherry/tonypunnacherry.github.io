@@ -1,5 +1,6 @@
 import { memo, type CSSProperties } from "react";
-import { GlobeIcon, MailIcon } from "lucide-react";
+import { GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
+import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
 import { PROJECTS } from "@/components/Projects";
 import {
   CERTIFICATIONS,
@@ -56,22 +57,33 @@ export const PrintableResume = memo(function PrintableResume({
         </div>
 
         <div className="print-contacts">
-          {RESUME_HEADER.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target={link.kind === "email" ? undefined : "_blank"}
-              rel={link.kind === "email" ? undefined : "noreferrer"}
-              className="print-contact-link"
-            >
-              {link.kind === "email" ? (
-                <MailIcon className="print-contact-icon" aria-hidden="true" />
-              ) : (
-                <GlobeIcon className="print-contact-icon" aria-hidden="true" />
-              )}
-              <span>{link.displayText}</span>
-            </a>
-          ))}
+          {RESUME_HEADER.links.map((link) => {
+            const isExternal = link.kind !== "email" && link.kind !== "phone";
+
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noreferrer" : undefined}
+                className="print-contact-link"
+              >
+                {link.kind === "email" && (
+                  <MailIcon className="print-contact-icon" aria-hidden="true" />
+                )}
+                {link.kind === "phone" && (
+                  <PhoneIcon className="print-contact-icon" aria-hidden="true" />
+                )}
+                {link.kind === "linkedin" && (
+                  <LinkedInLogoIcon className="print-contact-icon" aria-hidden="true" />
+                )}
+                {link.kind === "website" && (
+                  <GlobeIcon className="print-contact-icon" aria-hidden="true" />
+                )}
+                <span>{link.displayText}</span>
+              </a>
+            );
+          })}
         </div>
       </header>
 
@@ -94,7 +106,7 @@ export const PrintableResume = memo(function PrintableResume({
 
             {edu.coursework && edu.coursework.length > 0 && (
               <p className="print-coursework">
-                <strong>Relevant Coursework:</strong> {edu.coursework.join(", ")}
+                <strong>Relevant Coursework:</strong> {edu.coursework.join(" • ")}
               </p>
             )}
           </div>
@@ -113,7 +125,7 @@ export const PrintableResume = memo(function PrintableResume({
             </p>
           ))}
           <p className="print-skill-line">
-            <strong>Engineering &amp; Collaboration:</strong>{" "}
+            <strong>Professional Skills:</strong>{" "}
             {PROFESSIONAL_SKILLS.join(", ")}
           </p>
         </div>
@@ -146,6 +158,7 @@ export const PrintableResume = memo(function PrintableResume({
                 <time className="print-date">{job.period}</time>
               </div>
 
+              {/*
               {job.metrics && job.metrics.length > 0 && (
                 <div className="print-metrics">
                   {job.metrics.map((metric) => (
@@ -158,6 +171,7 @@ export const PrintableResume = memo(function PrintableResume({
                   ))}
                 </div>
               )}
+                */}
 
               <ul className="print-bullets">
                 {job.highlights.map((segments, idx) => (
@@ -169,15 +183,29 @@ export const PrintableResume = memo(function PrintableResume({
 
               {job.projects.length > 0 && (
                 <div className="print-key-projects">
-                  <h4 className="print-sub-heading">Key Projects</h4>
+                  <h4 className="print-sub-heading">Key Accomplishments</h4>
                   <div className="print-projects-grid">
                     {job.projects.map((proj) => (
                       <div key={proj.name} className="print-project-card">
                         <p className="print-project-title">{proj.name}</p>
-                        <p className="print-project-desc">{proj.summary}</p>
-                        <p className="print-project-tech">
-                          <strong>Tech:</strong> {proj.tech.join(", ")}
-                        </p>
+
+                        {proj.summary && (
+                          <p className="print-project-desc">{proj.summary}</p>
+                        )}
+
+                        {proj.bullets && proj.bullets.length > 0 && (
+                          <ul className="print-project-bullets">
+                            {proj.bullets.map((bullet, idx) => (
+                              <li key={idx}>{bullet}</li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {proj.tech.length > 0 && (
+                          <p className="print-project-tech">
+                            <strong>Technologies:</strong> {proj.tech.join(", ")}
+                          </p>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -226,6 +254,8 @@ export const PrintableResume = memo(function PrintableResume({
           <h2 id="print-projects-heading" className="print-section-title">
             Personal Projects
           </h2>
+          <p className="print-project-desc">The following list highlights only a subset of my projects. Visit my site to see more: <a href="https://tonypunnacherry.github.io/#/projects">tonypunnacherry.github.io</a>.</p>
+          <br />
           <div className="print-projects-grid">
             {visibleProjects.map((project, index) => {
               const isLastOddCard =
@@ -253,7 +283,7 @@ export const PrintableResume = memo(function PrintableResume({
                     <p className="print-project-desc">{project.description}</p>
                   )}
                   <p className="print-project-tech">
-                    <strong>Tech:</strong> {project.stack.join(", ")}
+                    <strong>Technologies:</strong> {project.stack.join(", ")}
                   </p>
                 </div>
               );

@@ -33,7 +33,8 @@ export interface SkillCategory {
 
 export interface JobProject {
   name: string;
-  summary: string;
+  summary?: string;
+  bullets?: string[];
   tech: string[];
 }
 
@@ -82,9 +83,9 @@ export const RESUME_CARD_GLOW = "rgba(15, 61, 76, 0.1)";
 export const RESUME_HEADER: ResumeHeaderInfo = {
   name: "Tony Punnacherry",
   title: "Software Engineer",
-  location: "Renton, WA",
+  location: "Issaquah, WA",
   summary:
-    "Full-stack software engineer building cloud, AI, and data solutions.",
+    "Full-stack software engineer building cloud, data, and AI solutions.",
   links: [
     {
       label: "Email",
@@ -97,6 +98,18 @@ export const RESUME_HEADER: ResumeHeaderInfo = {
       displayText: "tonypunnacherry.github.io",
       href: "https://tonypunnacherry.github.io/",
       kind: "website",
+    },
+    {
+      label: "Phone",
+      displayText: "+1 (425) 577-2034",
+      href: "tel:+14255772034",
+      kind: "phone",
+    },
+    {
+      label: "LinkedIn",
+      displayText: "linkedin.com/in/tony-punnacherry/",
+      href: "https://www.linkedin.com/in/tony-punnacherry/",
+      kind: "linkedin",
     },
   ],
 };
@@ -138,7 +151,7 @@ export const TECHNICAL_SKILLS: SkillCategory[] = [
   },
   {
     label: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Vite", "HTML / CSS"],
+    items: ["React", "Next.js", "Vite", "Angular", "HTML / CSS"],
   },
   {
     label: "Backend & Cloud",
@@ -172,7 +185,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       [
         {
-          text: "Develop and maintain full-stack membership services and internal web applications using ",
+          text: "Developed and maintained full-stack membership services and internal web applications using ",
         },
         { text: ".NET function apps", highlight: "underline" },
         {
@@ -181,52 +194,62 @@ export const EXPERIENCE: ExperienceItem[] = [
       ],
       [
         {
-          text: "Collaborate with product managers, QA, and cross-functional engineering teams to ship ",
+          text: "Collaborated with PO, QA, and engineering teams to design, develop and implement features and manage releases.",
         },
-        { text: "reliable releases on Azure", highlight: "highlight" },
-        { text: "." },
       ],
       [
         {
-          text: "Improve code maintainability and test coverage across backend APIs and frontend workflows.",
+          text: "Improved code maintainability and test coverage across backend APIs and frontend workflows.",
         },
       ],
     ],
     projects: [
       {
         name: "Membership Invoicing",
-        summary:
-          "Built an end-to-end invoicing data pipeline in Azure Synapse. Paper and digital invoices for both USA and CAN. Developed invoice history and reinvoicing reminders.",
+        bullets: [
+          "Engineered an end-to-end Azure Synapse data pipeline processing paper and digital invoices across US and Canadian markets.",
+          "Implemented automated invoice history tracking and reinvoicing notifications in Cosmos DB.",
+        ],
         tech: ["C#", ".NET", "Python", "Azure Synapse", "Cosmos DB"],
       },
       {
         name: "Loyalty Cards for 40+ Year Members",
-        summary:
-          "Architected and built an end-to-end data pipeline in Azure Synapse for gathering 40+ year member data, including photos from blob storage, and orchestrating transmission to printing and mailing vendors.",
+        bullets: [
+          "Architected an end-to-end Azure Synapse pipeline identifying 40+ year Costco members for milestone loyalty card fulfillment.",
+          "Automated member photo retrieval from Azure Blob Storage and orchestrated secure file transmission to print and mail vendors.",
+        ],
         tech: ["Python", "Azure Synapse", "Azure Blob Storage"],
       },
       {
         name: "Test Automation Initiative",
-        summary:
-          "Prior to joining, the team was behind on test automation and was relying on manual testing workflows. Built a maintainable automation test pattern for the team and integrated into our CI/CD workflows.",
+        bullets: [
+          "Designed and implemented a scalable xUnit v3 test automation framework, eliminating reliance on manual regression workflows.",
+          "Integrated automated test suites into Azure Pipelines CI/CD workflows, accelerating release cycles and code quality.",
+        ],
         tech: ["C#", ".NET", "xUnit v3", "Azure Pipelines"],
       },
       {
         name: "Tolerant Data Reader",
-        summary:
-          "Since we were using Cosmos DB and had data quality issues, I built a tolerant data reader for our support tool to help identify schema errors and data corrections for a single account, using a custom deserialization technique.",
+        bullets: [
+          "Built a fault-tolerant JSON deserializer and schema validator for internal support tooling to inspect malformed Cosmos DB records.",
+          "Accelerated single-account troubleshooting by surfacing exact schema errors and guiding targeted data corrections.",
+        ],
         tech: ["C#", ".NET", "JsonSchema.Net"],
       },
       {
         name: "Code De-Duplication Initiative",
-        summary:
-          "Prior to joining, our code has a lot of duplicate code and outdated .NET patterns. Developed common packages that standardizes our code practices, and implemented a code first schema generation approach for our data models.",
+        bullets: [
+          "Authored shared NuGet packages standardizing modern .NET patterns and eliminating duplicate logic across services.",
+          "Implemented code-first JSON schema generation for core data models, enforcing contract consistency across teams.",
+        ],
         tech: ["C#", ".NET", "System.Text.Json"],
       },
       {
         name: "Containerization and ApigeeX Migration",
-        summary:
-          "Made contributions to our initiatives to containerize our applications, prepare our applications to onboard to the enterprise ApigeeX solution, and modernize some of our function apps to use the Isolated Worker Model or .NET 10 Minimal API framework.",
+        bullets: [
+          "Containerized legacy services and configured API proxies to onboard applications onto the enterprise ApigeeX gateway.",
+          "Migrated Azure Function Apps to the .NET Isolated Worker Model and .NET 10 Minimal APIs.",
+        ],
         tech: ["C#", ".NET", "Azure Function Apps", "ApigeeX"],
       },
     ],
