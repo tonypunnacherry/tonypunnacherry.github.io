@@ -155,16 +155,22 @@ export const TECHNICAL_SKILLS: SkillCategory[] = [
   },
   {
     label: "Backend and Cloud",
-    items: [".NET", "Node.js", "REST APIs", "Azure", "Cosmos DB", "Terraform", "PostgreSQL", "Docker", "Kubernetes", "GCP"],
+    items: [".NET", "Node.js", "REST APIs", "Azure", "Cosmos DB", "Terraform", "OpenAPI", "Dynatrace", "PostgreSQL", "Docker", "Kubernetes", "GCP"],
   },
   {
-    label: "Tools and Practices",
+    label: "Tools",
     items: [
       "Git",
       "GitHub Actions",
-      "Azure DevOps Pipelines",
+      "Azure DevOps",
       "Linux",
-      "Unit and Integration Testing",
+      "WSL",
+      "GitHub Copilot",
+      "Gemini",
+      "Google Suite",
+      "Confluence",
+      "Service Now",
+      "LucidChart"
     ],
   },
 ];
