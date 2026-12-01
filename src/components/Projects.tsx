@@ -75,7 +75,7 @@ export const PROJECTS: ProjectItem[] = [
       "Engineered a stateful dependency injection library in Java and Dagger using compile-time source generation.",
       "Implemented configurable data persistence layers to manage object lifecycles across stateful Java applications.",
     ],
-    stack: ["Java", "Dagger"],
+    stack: ["Java", "Kotlin", "Dagger"],
     resumeIncluded: true,
     resumeOrder: 3,
   },

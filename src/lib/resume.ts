@@ -218,7 +218,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         name: "Loyalty Cards for 40+ Year Members",
         bullets: [
-          "Architected and implemented an Azure Synapse pipeline gathering 40+ year Costco members for loyalty cards.",
+          "Architected and led implementation of Azure Synapse pipeline gathering 40+ year member data for loyalty cards.",
           "Automated member photo retrieval from Azure Blob Storage and orchestrated secure file transmission to print and mail vendors.",
         ],
         tech: ["Python", "Azure Synapse", "Azure Blob Storage"],
@@ -226,7 +226,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         name: "Test Automation Initiative",
         bullets: [
-          "Designed and implemented a scalable xUnit v3 test automation framework, eliminating reliance on manual regression workflows.",
+          "Initiated, designed, and implemented a scalable xUnit v3 test automation framework, eliminating reliance on manual regressions.",
           "Integrated automated test suites into Azure Pipelines CI/CD workflows, accelerating release cycles and code quality.",
         ],
         tech: ["C#", ".NET", "xUnit v3", "Azure Pipelines"],
@@ -234,8 +234,8 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         name: "Tolerant Data Reader",
         bullets: [
-          "Built a fault-tolerant JSON deserializer and schema validator for internal support tooling to inspect malformed Cosmos DB records.",
-          "Accelerated single-account troubleshooting by surfacing exact schema errors and guiding targeted data corrections.",
+          "Ideated and built a fault-tolerant JSON deserializer and schema validator to inspect malformed Cosmos DB records.",
+          "Accelerated compliant, single-account troubleshooting and support by surfacing exact schema errors.",
         ],
         tech: ["C#", ".NET", "JsonSchema.Net"],
       },
