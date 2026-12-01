@@ -254,8 +254,7 @@ export const PrintableResume = memo(function PrintableResume({
           <h2 id="print-projects-heading" className="print-section-title">
             Personal Projects
           </h2>
-          <p className="print-project-desc">The following list highlights only a subset of my projects. Visit my site to see more: <a href="https://tonypunnacherry.github.io/#/projects">tonypunnacherry.github.io</a>.</p>
-          <br />
+          <p className="print-project-desc italic" style={{marginBottom: "16px"}}>The following list highlights only a subset of my projects. Visit my site to see more: <a href="https://tonypunnacherry.github.io/#/projects">tonypunnacherry.github.io</a>.</p>
           <div className="print-projects-grid">
             {visibleProjects.map((project, index) => {
               const isLastOddCard =

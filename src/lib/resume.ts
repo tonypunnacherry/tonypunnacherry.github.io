@@ -173,7 +173,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "costco-it",
     role: "Software Engineer",
-    company: "Costco IT — Membership",
+    company: "Costco IT — Global Membership",
     location: "Issaquah, WA",
     period: "Jun 2025 — Present",
     isCurrent: true,
@@ -257,7 +257,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "previous-role",
     role: "Software Engineering Intern",
-    company: "Costco IT — Membership",
+    company: "Costco IT — Global Membership",
     location: "Issaquah, WA",
     period: "Jun 2024 — Sep 2024",
     pageBreakBeforeInPrint: true,
@@ -283,14 +283,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     projects: [
       {
         name: "Membership Service Modernization",
-        summary:
-          "Built typed service endpoints and frontend workflows to streamline member account operations and reduce manual support steps. Engaged in the SDLC and deployed code changes into production.",
+        bullets: [
+          "Built typed backend service endpoints to streamline member account operations and reduce manual support steps.",
+          "Delivered production code across the full SDLC, shipping multiple updates into production.",
+        ],
         tech: ["C#", ".NET", "React", "TypeScript", "Azure"],
       },
       {
         name: "Costco Personal Shopping Assistant",
-        summary:
-          "Proposed and prototyped a full-stack shopping planner and assistant that helps members plan events and build Costco shopping lists. The prototype and idea was pitched to the Costco CIO and VPs.",
+        bullets: [
+          "Proposed and prototyped a digital app enabling members to plan events and generate Costco shopping lists.",
+          "Pitched the working prototype and product vision directly to the Costco CIO and VPs.",
+        ],
         tech: ["React", "Node.js", "PostgreSQL"],
       },
     ],
