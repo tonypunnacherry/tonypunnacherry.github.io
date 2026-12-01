@@ -215,7 +215,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         name: "Loyalty Cards for 40+ Year Members",
         bullets: [
-          "Architected an end-to-end Azure Synapse pipeline identifying 40+ year Costco members for milestone loyalty card fulfillment.",
+          "Architected and implemented an Azure Synapse pipeline gathering 40+ year Costco members for loyalty cards.",
           "Automated member photo retrieval from Azure Blob Storage and orchestrated secure file transmission to print and mail vendors.",
         ],
         tech: ["Python", "Azure Synapse", "Azure Blob Storage"],

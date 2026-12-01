@@ -41,7 +41,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A declarative no-code layout studio and data engine designed to be a one-stop shop for building any digital artifact, from a single-page application to a slide deck.",
     highlights: [
-      "Architected a declarative no-code layout studio and reactive data engine supporting multi-format artifacts from SPAs to slide decks.",
+      "Developed a declarative no-code studio and data engine supporting multi-format artifacts from SPAs to slide decks.",
       "Engineered modular client-side state and rendering pipelines using React, TypeScript, and Zustand.",
     ],
     stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
@@ -55,7 +55,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Browser-based 3D simulation exploring real streets, elevation, and transit corridors using real-world map and elevation data.",
     highlights: [
-      "Built a browser-based 3D simulation rendering real-world street networks, terrain elevation, and transit corridors in Three.js.",
+      "Built a browser-based 3D simulation rendering real-world streets, terrain, and transit corridors in Three.js.",
       "Integrated geospatial ingestion pipelines combining AWS elevation data with live road data from the Overpass API.",
     ],
     stack: ["Three.js", "AWS Open Data", "Overpass API"],
@@ -69,7 +69,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A stateful dependency injection library that brings source-generated design patterns and data persistence levels to stateful Java applications.",
     highlights: [
-      "Engineered a stateful dependency injection library in Java and Dagger using compile-time source generation for boilerplate-free design patterns.",
+      "Engineered a stateful dependency injection library in Java and Dagger using compile-time source generation.",
       "Implemented configurable data persistence layers to manage object lifecycles across stateful Java applications.",
     ],
     stack: ["Java", "Dagger"],
@@ -83,7 +83,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A complex Minecraft mod that orchestrates the classic game of Manhunt, automatically managing match state and server rules with minimal commands.",
     highlights: [
-      "Architected an automated multiplayer game-state engine in Java, Dagger, and Fabric to orchestrate real-time server matches.",
+      "Created an automated multiplayer game-state engine in Java, Dagger, and Fabric to orchestrate real-time server matches.",
       "The engine provides a feature-based pattern to help players customize their server rules and try different gamemodes."
     ],
     stack: ["Java", "Dagger", "Fabric"],
@@ -143,8 +143,12 @@ export const PROJECTS: ProjectItem[] = [
     status: "Completed",
     description:
       "An inclusive travel and community platform designed to eliminate accessibility barriers for individuals with physical, sensory, and cognitive disabilities.",
+    highlights: [
+      "Built an inclusive travel and community web application in Vue designed to remove accessibility barriers.",
+      "Integrated the Google Maps API to surface accessible routes, venues, and community-verified mobility insights.",
+    ],
     stack: ["Vue", "Google Maps API"],
-    resumeIncluded: false,
+    resumeIncluded: true,
   },
   {
     id: "dmsg",
@@ -178,8 +182,8 @@ export function ProjectsTab({ season }: ProjectsTabProps) {
 
   return (
     <section
-        aria-labelledby="resume-projects-heading"
-        className={cn("space-y-3 print:space-y-2", RESUME_SPACING.majorSectionBreakPrint)}
+      aria-labelledby="resume-projects-heading"
+      className={cn("space-y-3 print:space-y-2", RESUME_SPACING.majorSectionBreakPrint)}
     >
       <div className="space-y-2">
         <BlurFade delay={0.1} inView>
