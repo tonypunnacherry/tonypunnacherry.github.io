@@ -80,7 +80,7 @@ export const ExperienceSection = memo(function ExperienceSection({
           id="resume-experience-heading"
           className="text-xs font-bold tracking-wider text-foreground uppercase print:text-[9.5pt] print:text-[#0f3d4c]"
         >
-          Work Experience
+          Professional Experience
         </h2>
       </div>
 

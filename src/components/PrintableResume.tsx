@@ -133,7 +133,7 @@ export const PrintableResume = memo(function PrintableResume({
 
       <section aria-labelledby="print-experience-heading" className="print-section">
         <h2 id="print-experience-heading" className="print-section-title">
-          Work Experience
+          Professional Experience
         </h2>
 
         {EXPERIENCE.map((job, jobIndex) => {
@@ -252,7 +252,7 @@ export const PrintableResume = memo(function PrintableResume({
           className="print-section print-projects-section"
         >
           <h2 id="print-projects-heading" className="print-section-title">
-            Other Projects
+            Personal Projects
           </h2>
           <div className="print-projects-grid">
             {visibleProjects.map((project, index) => {
@@ -287,7 +287,7 @@ export const PrintableResume = memo(function PrintableResume({
               );
             })}
           </div>
-          <p className="print-project-desc italic" style={{marginTop: "16px"}}>Visit my website to see more projects: <a className="underline" style={{color:"#0941b9"}} href="https://tonypunnacherry.github.io/#/projects">tonypunnacherry.github.io</a></p>
+          <p className="print-project-desc italic" style={{marginTop: "16px"}}>Visit my website to see more of my projects: <a className="underline" style={{color:"#0941b9"}} href="https://tonypunnacherry.github.io/#/projects">tonypunnacherry.github.io</a></p>
         </section>
       )}
     </div>

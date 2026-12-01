@@ -154,17 +154,17 @@ export const TECHNICAL_SKILLS: SkillCategory[] = [
     items: ["React", "Next.js", "Vite", "Angular", "HTML / CSS"],
   },
   {
-    label: "Backend & Cloud",
+    label: "Backend and Cloud",
     items: [".NET", "Node.js", "REST APIs", "Azure", "Cosmos DB", "Terraform", "PostgreSQL", "Docker", "Kubernetes", "GCP"],
   },
   {
-    label: "Tools & Practices",
+    label: "Tools and Practices",
     items: [
       "Git",
       "GitHub Actions",
       "Azure DevOps Pipelines",
       "Linux",
-      "Unit & Integration Testing",
+      "Unit and Integration Testing",
     ],
   },
 ];
