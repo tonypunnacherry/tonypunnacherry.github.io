@@ -147,7 +147,7 @@ export const PROFESSIONAL_SKILLS: string[] = [
 export const TECHNICAL_SKILLS: SkillCategory[] = [
   {
     label: "Languages",
-    items: ["C#", "TypeScript", "JavaScript", "Python", "Java", "SQL", "Dart"],
+    items: ["C#", "TypeScript", "JavaScript", "Python", "Java", "Kotlin", "SQL", "Dart"],
   },
   {
     label: "Frontend",
@@ -170,7 +170,8 @@ export const TECHNICAL_SKILLS: SkillCategory[] = [
       "Google Suite",
       "Confluence",
       "Service Now",
-      "LucidChart"
+      "LucidChart",
+      "Figma"
     ],
   },
 ];
@@ -191,21 +192,17 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       [
         {
-          text: "Developed and maintained full-stack membership services and internal web applications using ",
-        },
-        { text: ".NET function apps", highlight: "underline" },
+          text: "Developed and maintained scalable microservices and high availability iOS/web applications for managing memberships. Solutions use Azure Cosmos DB, Blob Storage, Event Hubs, Service Bus, Synapse, and more.",
+        }
+      ],
+      [
         {
-          text: ". Solutions use Azure Cosmos DB, Blob Storage, Event Hubs, Service Bus, Synapse, and more.",
+          text: "Collaborated with product owner, QA, and engineering teams to design, develop and implement features and manage releases.",
         },
       ],
       [
         {
-          text: "Collaborated with PO, QA, and engineering teams to design, develop and implement features and manage releases.",
-        },
-      ],
-      [
-        {
-          text: "Improved code maintainability and test coverage across backend APIs and frontend workflows.",
+          text: "Improved code maintainability and test coverage across backend RESTful APIs and frontend workflows.",
         },
       ],
     ],

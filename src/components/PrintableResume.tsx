@@ -266,10 +266,15 @@ export const PrintableResume = memo(function PrintableResume({
                 <div
                   key={project.id}
                   className={cn(
-                    "print-project-card",
+                    "print-project-card relative",
                     isLastOddCard && "print-project-card-full"
                   )}
                 >
+                  {project.dateRange && (
+                    <span className="print-date absolute top-2 right-2">
+                      {project.dateRange}
+                    </span>
+                  )}
                   <p className="print-project-title">{project.title}</p>
                   {hasHighlights ? (
                     <ul className="print-bullets">

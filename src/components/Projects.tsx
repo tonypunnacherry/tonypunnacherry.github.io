@@ -38,6 +38,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "cherrybook",
     title: "CherryBook",
     status: "In Progress",
+    dateRange: "2022 – Present",
     description:
       "A declarative no-code layout studio and data engine designed to be a one-stop shop for building any digital artifact, from a single-page application to a slide deck.",
     highlights: [
@@ -52,6 +53,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "seattle-transit-sim",
     title: "3D Driving & Transit Simulator",
     status: "Completed",
+    dateRange: "2025 – Present",
     description:
       "Browser-based 3D simulation exploring real streets, elevation, and transit corridors using real-world map and elevation data.",
     highlights: [
@@ -66,6 +68,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "autoblade",
     title: "AutoBlade",
     status: "In Progress",
+    dateRange: "2024 – Present",
     description:
       "A stateful dependency injection library that brings source-generated design patterns and data persistence levels to stateful Java applications.",
     highlights: [
@@ -80,6 +83,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "modhunt",
     title: "Modhunt",
     status: "Completed",
+    dateRange: "2024 – 2025",
     description:
       "A complex Minecraft mod that orchestrates the classic game of Manhunt, automatically managing match state and server rules with minimal commands.",
     highlights: [
@@ -94,6 +98,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "focus-husky",
     title: "Focus Husky",
     status: "Completed",
+    dateRange: "2025",
     description:
       "A gamified study tool featuring a virtual pet companion to help students stay on track with assignments and administrative tasks.",
     highlights: [
@@ -108,6 +113,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "dream-journal",
     title: "AI Dream Journal",
     status: "Completed",
+    dateRange: "2024",
     description:
       "A hackathon project that helps users maintain a journal of their dreams, using Amazon Bedrock for AI dream analysis and image generation.",
     highlights: [
@@ -141,6 +147,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "mobilify",
     title: "Mobilify",
     status: "Completed",
+    dateRange: "2023",
     description:
       "An inclusive travel and community platform designed to eliminate accessibility barriers for individuals with physical, sensory, and cognitive disabilities.",
     highlights: [
