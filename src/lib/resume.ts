@@ -282,18 +282,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     projects: [
       {
-        name: "Membership Service Modernization",
+        name: "Global Membership Modernization",
         bullets: [
-          "Built typed backend service endpoints to streamline member account operations and reduce manual support steps.",
-          "Delivered production code across the full SDLC, shipping multiple updates into production.",
+          "Developed backend service endpoints to streamline member account operations and minimize manual support tasks.",
+          "Participated in all cycles of the SDLC and deployed multiple features into production.",
         ],
         tech: ["C#", ".NET", "React", "TypeScript", "Azure"],
       },
       {
         name: "Costco Personal Shopping Assistant",
         bullets: [
-          "Proposed and prototyped a digital app enabling members to plan events and generate Costco shopping lists.",
-          "Pitched the working prototype and product vision directly to the Costco CIO and VPs.",
+          "Proposed and prototyped a single page application enabling members to plan events and generate Costco shopping lists.",
+          "Pitched the working prototype and product vision directly to the Costco CIO and CDS IT VPs.",
         ],
         tech: ["React", "Node.js", "PostgreSQL"],
       },
